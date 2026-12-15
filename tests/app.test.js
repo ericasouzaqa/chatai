@@ -78,6 +78,22 @@ test('a trilha educativa contém os tópicos prometidos', () => {
   }
 });
 
+test('a introdução conecta assistentes de texto e voz ao trabalho de QA', () => {
+  for (const phrase of ['Assistentes de texto e voz', 'Assistente de texto', 'Assistente de voz', 'STT', 'TTS', 'VAD', 'Barge-in', 'reagendamento', 'estado final da OS']) {
+    assert.match(html, new RegExp(phrase, 'i'));
+  }
+  assert.match(html, /intenção.*Tool.*middleware.*regras de negócio/s);
+  assert.match(html, /não grava áudio/);
+});
+
+test('o conteúdo ampliado conecta IA, segurança, AWS, latência e regressão', () => {
+  for (const phrase of ['limite do prompt', 'temperatura', 'Top P', 'TTFT', 'TTFA', 'P50', 'P95', 'P99', 'API Gateway', 'Lambda', 'Guardrails', 'CloudWatch', 'CloudTrail', 'Prompt injection', 'jailbreak', 'LGPD', 'Golden Dataset', 'APROVADO COM OBSERVAÇÃO', 'OWASP Top 10', 'MITRE ATLAS', 'promptfoo', 'HarmBench', 'JailbreakBench']) {
+    assert.match(html, new RegExp(phrase, 'i'));
+  }
+  assert.match(html, /request ID.*correlation ID/s);
+  assert.match(html, /estado final real/);
+});
+
 test('produto não simula integrações que não existem', () => {
   assert.doesNotMatch(html, /\[cite:\s*\d+\]/);
   assert.doesNotMatch(html, /fetch\(|XMLHttpRequest|WebSocket|EventSource/);

@@ -18,13 +18,13 @@ A sequência também diferencia uma resposta plausível de uma resposta correta,
 | 02 | Aplicação web: navegador, front-end, back-end, API, serviços, dados, requisições e respostas |
 | 03 | Chrome DevTools: Elements, Console, Network, Application, Performance e Lighthouse, com comandos práticos |
 | 04 | Fundamentos de IA generativa e diferença entre resposta plausível e correta |
-| 05 | Fluxo conceitual de um chatbot: usuário, interface, prompt, modelo, RAG, Tool, middleware, Gateway e sistemas externos |
+| 05 | Assistentes de texto e voz: entrada, contexto, STT, TTS, VAD, barge-in, prompt, modelo, RAG, Tool, middleware, Gateway e sistemas externos |
 | 06 | Como transformar requisitos em testes de prompt |
 | 07 | RAG, fonte, evidência e GAP |
 | 08 | MCP e Tools |
 | 09 | Middleware e Gateway |
-| 10 | Amazon Bedrock, Playground e parâmetros de inferência |
-| 11–13 | Observabilidade, Playwright, estratégia de QA, glossário, triagem e exercícios interativos |
+| 10 | Amazon Bedrock, Playground, temperatura, Top P e parâmetros de inferência |
+| 11–13 | Observabilidade, AWS, segurança, latência, Playwright, estratégia de QA, glossário, triagem e exercícios interativos |
 | 14 | Escalabilidade horizontal, vetores, embeddings e chunks |
 | 15 | RAG aprofundado, LangChain e contratos de retrieval |
 | 16 | Amazon Bedrock, custos, tokens, caching, roteamento e atribuição |
@@ -43,7 +43,7 @@ As recomendações de custo são didáticas e devem ser confirmadas na documenta
 
 ## Interações existentes
 
-A página contém um índice navegável da trilha, aulas introdutórias de QA e aplicações web, fluxo de requisição e resposta, painéis locais do Chrome DevTools, comandos práticos de Console, um mini formulário para inspeção, glossário com oito cards, painel de triagem, perguntas e cenários práticos com feedback e placar local.
+A página contém um índice navegável da trilha, aulas introdutórias de QA e aplicações web, fluxo de requisição e resposta, introdução a assistentes de texto e voz, painéis locais do Chrome DevTools, comandos práticos de Console, um mini formulário para inspeção, glossário com oito cards, painel de triagem, perguntas e cenários práticos com feedback e placar local.
 
 A pontuação existe somente em memória durante a sessão. Recarregar a página reinicia o placar. Os cards interativos funcionam por clique, Enter e espaço, com foco visível e estados ARIA.
 
@@ -51,7 +51,7 @@ A pontuação existe somente em memória durante a sessão. Recarregar a página
 
 Amazon Bedrock é apresentado como um serviço gerenciado da AWS que pode oferecer acesso a modelos de fundação. O Playground é descrito como ambiente de experimentação da console. Playwright é apresentado como ferramenta de testes end-to-end de aplicações web. Nenhum desses serviços ou ferramentas é instalado, chamado ou conectado por esta página.
 
-As seções sobre chatbot, modelo, RAG, MCP, Tools, middleware e Gateway descrevem uma arquitetura conceitual. A página não recebe mensagens de chatbot, não consulta documentos, não executa OCR, não preserva arquivos, não chama ferramentas e não acessa sistemas externos.
+As seções sobre assistentes de texto e voz, modelo, RAG, MCP, Tools, middleware e Gateway descrevem uma arquitetura conceitual. A página não recebe mensagens, não grava áudio, não consulta documentos, não executa OCR, não preserva arquivos, não chama ferramentas e não acessa sistemas externos. O exemplo de reagendamento ensina a separar a fala ou mensagem do usuário, a intenção interpretada, a Tool escolhida, as regras de negócio e o estado final confirmado. Os conteúdos de AWS, CloudWatch, segurança e ferramentas de avaliação são referências didáticas, não integrações.
 
 ## Fora do escopo atual
 
