@@ -46,7 +46,7 @@ As recomendações de custo são didáticas e devem ser confirmadas na documenta
 
 A página contém um índice navegável da trilha, aulas introdutórias de QA e aplicações web, fluxo de requisição e resposta, introdução a assistentes de texto e voz, painéis locais do Chrome DevTools, comandos práticos de Console, um mini formulário para inspeção, glossário com oito cards, painel de triagem, perguntas e cenários práticos com feedback e placar local.
 
-A aba guiada de Bedrock é um roteiro conceitual para uso manual no Console AWS. Ela começa verificando a disponibilidade de Bedrock Agents Classic e apresenta AgentCore como alternativa para contas novas, orienta um agente mínimo sem ações externas, explica model access, service role, Prepare, Test, trace, investigação, Budgets e limpeza. A página não cria o agente nem acessa a conta da pessoa.
+A aba guiada de Bedrock é uma trilha conceitual para uso manual no Console AWS. Além do roteiro de criação, ela ensina os termos em sequência — foundation model, inference, prompt, agente, orchestration, Tool, Action Group, Function Calling, Knowledge Base, RAG, chunks, embeddings, vector store, Guardrails, IAM, draft, Prepare, alias, sessão, trace, tokens, latência e parâmetros. Ela começa verificando a disponibilidade de Bedrock Agents Classic e apresenta AgentCore como alternativa para contas novas, orienta um agente mínimo sem ações externas, explica model access, investigação, Budgets e limpeza. A página não cria o agente nem acessa a conta da pessoa.
 
 A pontuação existe somente em memória durante a sessão. Recarregar a página reinicia o placar. Os cards interativos funcionam por clique, Enter e espaço, com foco visível e estados ARIA.
 

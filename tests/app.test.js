@@ -342,6 +342,17 @@ test('o exercício Bedrock é mínimo, conceitual e não promete custo zero', ()
   assert.doesNotMatch(js, /bedrock|aws/i);
 });
 
+test('a trilha Bedrock ensina o vocabulário de IA por etapas', () => {
+  for (const term of ['Foundation Model', 'Inference', 'Agent', 'Prompt', 'Orchestration', 'Tool', 'Action Group', 'Function Calling', 'Knowledge Base', 'RAG', 'Chunk', 'embedding', 'Vector store', 'Guardrail', 'IAM', 'service role', 'Draft', 'Prepare', 'Alias', 'Session', 'Trace', 'Tokens', 'latência', 'Temperatura', 'Top P']) {
+    assert.match(html, new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+  }
+  for (const stage of ['Trilha 1 · Base', 'Trilha 2 · Agente', 'Trilha 3 · Recursos', 'Trilha 4 · Conhecimento', 'Trilha 5 · Proteção', 'Trilha 6 · Operação']) {
+    assert.match(html, new RegExp(stage.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  assert.match(html, /resposta fluente sem suporte na fonte/i);
+  assert.match(html, /proposta do modelo não é autorização/i);
+});
+
  test('a página mantém a responsividade visual', () => {
   assert.match(css, /@media/);
   assert.match(css, /max-width:700px/);
