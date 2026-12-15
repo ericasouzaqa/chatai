@@ -353,6 +353,23 @@ test('a trilha Bedrock ensina o vocabulário de IA por etapas', () => {
   assert.match(html, /proposta do modelo não é autorização/i);
 });
 
+test('a aba de reportes oferece Bug e Melhoria com esqueleto e exemplo documentado', () => {
+  assert.match(html, /id="report-lab"/);
+  assert.match(html, /href="#report-lab"/);
+  assert.match(html, /id="bug-report-panel"/);
+  assert.match(html, /id="improvement-report-panel"/);
+  assert.match(html, /id="bug-template"/);
+  assert.match(html, /id="improvement-template"/);
+  assert.match(html, /Copiar esqueleto/);
+  for (const phrase of ['Situação:', 'O que foi analisado:', 'Evidência:', 'Resultado esperado:', 'Resultado obtido:', 'Impacto:', 'Como validar:', 'GAP:', 'Exemplo documentado', 'Por que é um bug?', 'Por que é melhoria?']) {
+    assert.match(html, new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+  }
+  assert.match(js, /navigator\.clipboard\.writeText/);
+  assert.match(js, /dataset\.reportPanel/);
+  assert.match(js, /Esqueleto copiado/);
+  assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|WebSocket|EventSource|localStorage|sessionStorage/);
+});
+
  test('a página mantém a responsividade visual', () => {
   assert.match(css, /@media/);
   assert.match(css, /max-width:700px/);

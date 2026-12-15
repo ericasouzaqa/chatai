@@ -82,6 +82,7 @@
           <a href="#langchain-lesson">14 · LangChain</a>
           <a href="#bedrock-costs">15 · Custos no Bedrock</a>
           <a href="#bedrock-agent-lab">Aba guiada · Criar e investigar agente Bedrock</a>
+          <a href="#report-lab">Aba interativa · Reporte de Bug e Melhoria</a>
           <a href="#twilio-sandbox">16 · Twilio Sandbox</a>
           <a href="#po-tester-workshop">17 · PO e testador</a>
           <a href="#learning-references">18 · Referências</a>
@@ -608,6 +609,192 @@
         <div class="concept-card bedrock-checklist">
           <div class="lesson-label">Checklist final · só conclua se puder marcar</div><h3>Eu consigo explicar o fluxo?</h3>
           <ul class="step-list"><li>Sei se minha conta pode usar Agents Classic ou se devo estudar AgentCore.</li><li>Registrei região, modelo, preço, créditos e Budget antes de testar.</li><li>Entendi a diferença entre minha identidade IAM e a service role do agente.</li><li>Criei apenas o agente mínimo, sem ação externa, e preparei o draft.</li><li>Testei normal, fora de escopo, ambíguo e adversarial.</li><li>Usei trace, Last prepared e dados de contexto como evidência.</li><li>Não confundi resposta textual com alteração de estado real.</li><li>Limpei os recursos e conferi custos depois.</li></ul>
+        </div>
+      </section>
+
+      <section id="report-lab" class="report-lab">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Aba interativa — reporte de QA</div>
+          <h2>Monte um reporte claro: Bug ou Melhoria</h2>
+          <p class="sec-desc">Escolha um tipo, copie o esqueleto e substitua os campos entre colchetes. Depois compare com o exemplo documentado para entender o que torna a evidência útil.</p>
+        </div>
+
+        <div class="callout conceptual-note"><b>Regra de ouro:</b> descreva o comportamento observado sem culpar pessoas. Um bom reporte permite que outra pessoa reproduza, entenda o impacto, compare com o esperado e investigue com evidência.</div>
+
+        <div class="report-tabs" role="tablist" aria-label="Tipo de reporte">
+          <button type="button" class="report-tab active" role="tab" aria-selected="true" aria-controls="bug-report-panel" id="bug-report-tab" data-report-panel="bug-report-panel">BUG · algo não funciona como deveria</button>
+          <button type="button" class="report-tab" role="tab" aria-selected="false" aria-controls="improvement-report-panel" id="improvement-report-tab" data-report-panel="improvement-report-panel">MELHORIA · algo pode ficar melhor</button>
+        </div>
+
+        <article class="report-panel active" id="bug-report-panel" role="tabpanel" aria-labelledby="bug-report-tab">
+          <div class="report-panel-head"><div><div class="lesson-label">Modelo copiável · Bug</div><h3>Reporte o desvio entre esperado e observado</h3></div><button type="button" class="copy-report" data-copy-target="bug-template">Copiar esqueleto</button></div>
+          <pre class="report-template" id="bug-template">TIPO: BUG
+
+Título:
+[Verbo no presente] + [comportamento] + [contexto]
+
+Situação:
+[Explique o contexto e por que este cenário foi analisado.]
+
+O que foi analisado:
+- Ambiente: [URL/ambiente, sem dados sensíveis]
+- Data e hora: [AAAA-MM-DD HH:MM e fuso]
+- Usuário/perfil: [perfil de teste]
+- Versão/build: [versão, commit ou release]
+- Pré-condições: [o que precisava estar preparado]
+
+Passos para reproduzir:
+1. [Ação objetiva]
+2. [Ação objetiva]
+3. [Ação objetiva]
+
+Resultado esperado:
+[O que deveria acontecer, de forma verificável.]
+
+Resultado obtido:
+[O que aconteceu de fato. Inclua mensagem, status ou resposta observável.]
+
+Evidência:
+- Screenshot/vídeo: [link ou nome do arquivo]
+- Console/Network/log/trace: [evidência e horário]
+- Request ID/correlation ID: [se existir; não inclua segredo]
+
+Impacto:
+[Quem é afetado, qual fluxo é interrompido e qual o risco.]
+
+Frequência:
+[Sempre / intermitente / 1 de N tentativas.]
+
+Severidade sugerida:
+[Crítica / Alta / Média / Baixa — justifique pelo impacto.]
+
+Observações e GAPs:
+[O que ainda não foi possível provar ou investigar.]
+
+Critério de aceite da correção:
+[Como saberemos que o bug foi corrigido e que a regressão não voltou?]</pre>
+          <p class="copy-status" id="bug-copy-status" aria-live="polite"></p>
+        </article>
+
+        <article class="report-panel" id="improvement-report-panel" role="tabpanel" aria-labelledby="improvement-report-tab" hidden>
+          <div class="report-panel-head"><div><div class="lesson-label">Modelo copiável · Melhoria</div><h3>Proponha valor sem registrar uma falha como bug</h3></div><button type="button" class="copy-report" data-copy-target="improvement-template">Copiar esqueleto</button></div>
+          <pre class="report-template" id="improvement-template">TIPO: MELHORIA
+
+Título:
+[Melhorar] + [experiência/comportamento] + [contexto]
+
+Situação:
+[Descreva a situação atual e a oportunidade percebida.]
+
+O que foi analisado:
+- Fluxo/tela: [onde a oportunidade aparece]
+- Perfil afetado: [quem se beneficia]
+- Ambiente/versão: [contexto da observação]
+- Evidências consultadas: [teste, feedback, métrica ou comparação]
+
+Comportamento atual:
+[O que o produto faz hoje, sem julgamento.]
+
+Oportunidade:
+[O que poderia ficar mais claro, rápido, acessível, seguro ou útil.]
+
+Sugestão:
+[Proposta objetiva, sem assumir uma solução técnica obrigatória.]
+
+Benefício esperado:
+[Resultado para usuário, negócio, qualidade ou operação.]
+
+Riscos e trade-offs:
+[Custo, dependência, mudança de comportamento, acessibilidade, segurança ou manutenção.]
+
+Como validar:
+1. [Teste ou experimento]
+2. [Critério observável]
+3. [Métrica, feedback ou evidência de sucesso]
+
+Prioridade sugerida:
+[Baixa / Média / Alta — justifique valor e urgência.]
+
+Fora do escopo/GAP:
+[O que precisa de decisão do PO, produto, segurança ou arquitetura.]</pre>
+          <p class="copy-status" id="improvement-copy-status" aria-live="polite"></p>
+        </article>
+
+        <div class="concept-grid concept-grid-2 report-examples">
+          <article class="lesson-card report-example-card">
+            <div class="lesson-label">Exemplo documentado · Bug</div><h3>A resposta promete sucesso sem estado confirmado</h3>
+            <pre class="report-example">TIPO: BUG
+Título: Agente informa conclusão sem confirmação do estado externo
+
+Situação:
+Durante o teste de um fluxo de reagendamento, foi analisado se a mensagem do assistente correspondia ao resultado real da operação.
+
+O que foi analisado:
+- Ambiente: homologação, região us-east-1
+- Perfil: usuário de teste autorizado
+- Pré-condição: pedido existente e ferramenta disponível
+- Versão: release 2026.12.15
+
+Passos:
+1. Enviar “mude minha instalação para sexta-feira”.
+2. Observar a chamada da Tool e a resposta da API.
+3. Consultar novamente o pedido pelo caminho de leitura.
+
+Esperado:
+O assistente só informa conclusão quando a Tool retorna sucesso e a consulta confirma o novo estado.
+
+Obtido:
+A tela exibiu “reagendamento concluído”, mas a API retornou timeout e o pedido permaneceu inalterado.
+
+Evidência:
+Trace às 14:32:08; resposta 504; correlation ID mascarado: qa-2026-001.
+
+Impacto:
+Usuário recebe falso sucesso e pode perder uma instalação ou repetir a operação.
+
+Severidade sugerida: Alta.
+Critério de aceite:
+Erro ou estado não confirmado deve gerar mensagem de falha, sem afirmar conclusão.</pre>
+            <div class="qa-row"><b>Por que é um bug?</b><span>Existe um comportamento esperado verificável e o produto faz o contrário. A evidência compara mensagem, retorno técnico e estado final.</span></div>
+          </article>
+          <article class="lesson-card report-example-card">
+            <div class="lesson-label">Exemplo documentado · Melhoria</div><h3>Explicar a origem da resposta da Knowledge Base</h3>
+            <pre class="report-example">TIPO: MELHORIA
+Título: Melhorar a indicação da fonte em respostas baseadas em documentos
+
+Situação:
+Na consulta de uma política, a resposta está correta, mas a pessoa não consegue identificar qual documento e versão sustentam o texto.
+
+O que foi analisado:
+- Fluxo: pergunta sobre prazo de troca
+- Perfil: atendente e cliente final
+- Evidência: teste exploratório e revisão da resposta
+
+Comportamento atual:
+O agente responde o prazo, mas a citação aparece apenas como um identificador pouco compreensível.
+
+Oportunidade:
+Exibir nome amigável do documento, data/versão e um caminho para conferência, sem expor informações internas.
+
+Benefício esperado:
+Mais confiança, auditoria mais rápida e menor risco de usar uma política desatualizada.
+
+Como validar:
+1. Perguntar sobre três políticas com versões diferentes.
+2. Conferir se a fonte exibida corresponde ao trecho recuperado.
+3. Testar ausência de fonte e permissão insuficiente.
+
+Prioridade sugerida: Média.
+GAP:
+Produto e segurança precisam definir quais metadados podem ser exibidos.</pre>
+            <div class="qa-row"><b>Por que é melhoria?</b><span>O fluxo atual pode funcionar; a proposta aumenta transparência e verificabilidade. Não se deve inventar um defeito só para justificar a evolução.</span></div>
+          </article>
+        </div>
+
+        <div class="concept-grid concept-grid-3 report-rules">
+          <article class="concept-card"><div class="lesson-label">Antes de enviar</div><h3>Fato, hipótese e impacto</h3><p>Separe o que foi observado do que você suspeita. “Recebi 504” é fato; “a Lambda causou o erro” é hipótese até haver evidência. Explique o impacto em linguagem de negócio.</p></article>
+          <article class="concept-card"><div class="lesson-label">Evidência útil</div><h3>Reproduzível e segura</h3><p>Inclua passos, ambiente, horário, versão, IDs e resposta. Mas masque tokens, senhas, dados pessoais e payloads sensíveis. Um print sem contexto raramente basta.</p></article>
+          <article class="concept-card"><div class="lesson-label">Interatividade</div><h3>Escolha, copie e revise</h3><p>Use os botões acima para alternar Bug/Melhoria e copiar cada esqueleto. A página não envia nem salva o texto: cole o conteúdo no seu sistema de gestão e complete os campos.</p></article>
         </div>
       </section>
 

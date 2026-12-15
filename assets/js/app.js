@@ -107,3 +107,37 @@ document.querySelectorAll('.devtools-tab').forEach((tab) => {
     if (panel) panel.classList.add('active');
   });
 });
+
+// Aba local de reportes: alterna Bug/Melhoria e copia o esqueleto escolhido.
+document.querySelectorAll('.report-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const panelId = tab.dataset.reportPanel;
+    document.querySelectorAll('.report-tab').forEach((item) => {
+      const selected = item === tab;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-selected', String(selected));
+    });
+    document.querySelectorAll('.report-panel').forEach((panel) => {
+      const active = panel.id === panelId;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+      panel.setAttribute('aria-hidden', String(!active));
+    });
+  });
+});
+
+document.querySelectorAll('.copy-report').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const targetId = button.dataset.copyTarget;
+    const target = targetId ? document.getElementById(targetId) : null;
+    const statusId = targetId?.replace('-template', '-copy-status');
+    const status = statusId ? document.getElementById(statusId) : null;
+    if (!target || !status) return;
+    try {
+      await navigator.clipboard.writeText(target.textContent);
+      status.textContent = 'Esqueleto copiado. Cole no seu sistema de gestão e preencha os campos.';
+    } catch (error) {
+      status.textContent = 'Não foi possível copiar automaticamente. Selecione o texto do modelo e copie manualmente.';
+    }
+  });
+});

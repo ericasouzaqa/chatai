@@ -31,6 +31,7 @@ A sequência também diferencia uma resposta plausível de uma resposta correta,
 | 17 | Twilio Sandbox, mocks, stubs e prevenção de consumo acidental |
 | 18 | Oficina integrada para PO e testador |
 | 19 | Aba guiada de Amazon Bedrock: Classic/AgentCore, IAM, modelo, Prepare, Test, trace, custos e limpeza |
+| 20 | Aba interativa de reportes: esqueletos copiáveis e exemplos documentados de Bug e Melhoria |
 
 ## Camada de aprendizagem para leigos
 
@@ -47,6 +48,8 @@ As recomendações de custo são didáticas e devem ser confirmadas na documenta
 A página contém um índice navegável da trilha, aulas introdutórias de QA e aplicações web, fluxo de requisição e resposta, introdução a assistentes de texto e voz, painéis locais do Chrome DevTools, comandos práticos de Console, um mini formulário para inspeção, glossário com oito cards, painel de triagem, perguntas e cenários práticos com feedback e placar local.
 
 A aba guiada de Bedrock é uma trilha conceitual para uso manual no Console AWS. Além do roteiro de criação, ela ensina os termos em sequência — foundation model, inference, prompt, agente, orchestration, Tool, Action Group, Function Calling, Knowledge Base, RAG, chunks, embeddings, vector store, Guardrails, IAM, draft, Prepare, alias, sessão, trace, tokens, latência e parâmetros. Ela começa verificando a disponibilidade de Bedrock Agents Classic e apresenta AgentCore como alternativa para contas novas, orienta um agente mínimo sem ações externas, explica model access, investigação, Budgets e limpeza. A página não cria o agente nem acessa a conta da pessoa.
+
+A aba de reportes alterna localmente entre **Bug** e **Melhoria**. Cada opção oferece um esqueleto para copiar e colar com situação, análise, passos, resultado esperado/obtido, evidência, impacto, GAP e critério de aceite ou validação. Os exemplos preenchidos mostram a diferença entre um desvio verificável e uma oportunidade de evolução; o texto nunca é enviado nem salvo pela página.
 
 A pontuação existe somente em memória durante a sessão. Recarregar a página reinicia o placar. Os cards interativos funcionam por clique, Enter e espaço, com foco visível e estados ARIA.
 
