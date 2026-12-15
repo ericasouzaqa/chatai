@@ -30,6 +30,7 @@ A sequência também diferencia uma resposta plausível de uma resposta correta,
 | 16 | Amazon Bedrock, custos, tokens, caching, roteamento e atribuição |
 | 17 | Twilio Sandbox, mocks, stubs e prevenção de consumo acidental |
 | 18 | Oficina integrada para PO e testador |
+| 19 | Aba guiada de Amazon Bedrock: Classic/AgentCore, IAM, modelo, Prepare, Test, trace, custos e limpeza |
 
 ## Camada de aprendizagem para leigos
 
@@ -39,11 +40,13 @@ Antes dos conceitos avançados, a página apresenta uma analogia de restaurante:
 
 A trilha foi ampliada com escalabilidade horizontal, estado em múltiplas instâncias, embeddings, chunks, bases vetoriais, LangChain, RAG em três fases, estratégias de custo no Amazon Bedrock, configuração conceitual do Twilio Sandbox e uma oficina comparando as perguntas de PO e testador. Os exercícios são locais, determinísticos e não enviam mensagens nem chamam modelos.
 
-As recomendações de custo são didáticas e devem ser confirmadas na documentação e no preço vigente de cada região. O Sandbox da Twilio é tratado como ambiente de teste, não como produção gratuita: exige adesão do número, possui limitações e pode gerar cobrança conforme a política do serviço.
+As recomendações de custo são didáticas e devem ser confirmadas na documentação e no preço vigente de cada região. A aba Bedrock não promete custo zero: créditos, prazo, modelo, região, plano e recursos podem alterar a cobrança; AWS Budgets também pode ter atraso. O Sandbox da Twilio é tratado como ambiente de teste, não como produção gratuita: exige adesão do número, possui limitações e pode gerar cobrança conforme a política do serviço.
 
 ## Interações existentes
 
 A página contém um índice navegável da trilha, aulas introdutórias de QA e aplicações web, fluxo de requisição e resposta, introdução a assistentes de texto e voz, painéis locais do Chrome DevTools, comandos práticos de Console, um mini formulário para inspeção, glossário com oito cards, painel de triagem, perguntas e cenários práticos com feedback e placar local.
+
+A aba guiada de Bedrock é um roteiro conceitual para uso manual no Console AWS. Ela começa verificando a disponibilidade de Bedrock Agents Classic e apresenta AgentCore como alternativa para contas novas, orienta um agente mínimo sem ações externas, explica model access, service role, Prepare, Test, trace, investigação, Budgets e limpeza. A página não cria o agente nem acessa a conta da pessoa.
 
 A pontuação existe somente em memória durante a sessão. Recarregar a página reinicia o placar. Os cards interativos funcionam por clique, Enter e espaço, com foco visível e estados ARIA.
 
@@ -90,6 +93,8 @@ A publicação não altera o escopo: o GitHub Pages entrega apenas HTML, CSS e J
 ## Referências de estudo
 
 As definições sobre Amazon Bedrock, Playground e parâmetros de inferência podem ser aprofundadas na [documentação oficial da AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html). O conceito de Playground está detalhado em [Key terminology](https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html), e os parâmetros em [Influence response generation with inference parameters](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html). A introdução oficial ao Playwright está em [Playwright Test](https://playwright.dev/docs/intro).
+
+As fontes específicas do roteiro Bedrock estão registradas em [`docs/bedrock-official-findings.md`](docs/bedrock-official-findings.md), incluindo criação manual, teste e trace, permissões, model access, Agents Classic/AgentCore, preços, Free Tier e AWS Budgets. Menus, disponibilidade e preços devem ser reconfirmados antes de uma execução real.
 
 A página não carrega essas referências automaticamente; os links servem apenas para estudo opcional do usuário.
 

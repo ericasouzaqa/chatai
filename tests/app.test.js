@@ -323,6 +323,25 @@ test('o fluxo inicial aparece no índice em ordem', () => {
   assert.match(html, /Playwright/);
 });
 
+test('a aba guiada do Bedrock cobre o fluxo mínimo e a disponibilidade atual', () => {
+  assert.match(html, /id="bedrock-agent-lab"/);
+  assert.match(html, /href="#bedrock-agent-lab"/);
+  for (const phrase of ['conta gratuita', 'custo zero', 'Agents Classic', 'AgentCore', 'Model catalog', 'Agent Builder', 'service role', 'Prepare', 'Last prepared', 'Show trace', 'CloudTrail', 'CloudWatch', 'limpeza']) {
+    assert.match(html, new RegExp(phrase, 'i'));
+  }
+  for (const url of ['agents-create.html', 'agents-test.html', 'agents-permissions.html', 'model-access.html', 'agents-classic-maintenance-mode.html', 'bedrock/pricing', 'free/terms', 'budgets-managing-costs.html']) {
+    assert.match(html, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+});
+
+test('o exercício Bedrock é mínimo, conceitual e não promete custo zero', () => {
+  assert.match(html, /sem Lambda, Action Group.*Knowledge Base|sem Action Group ou Knowledge Base/i);
+  assert.match(html, /não acessa sua conta, não cria recursos/);
+  assert.match(html, /não confundi resposta textual com alteração de estado real/i);
+  assert.match(html, /não significa custo zero garantido/i);
+  assert.doesNotMatch(js, /bedrock|aws/i);
+});
+
  test('a página mantém a responsividade visual', () => {
   assert.match(css, /@media/);
   assert.match(css, /max-width:700px/);
