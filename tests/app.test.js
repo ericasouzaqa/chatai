@@ -94,6 +94,16 @@ test('o conteúdo ampliado conecta IA, segurança, AWS, latência e regressão',
   assert.match(html, /estado final real/);
 });
 
+test('o menu rápido aponta para cards de AWS e investigação', () => {
+  assert.match(html, /aria-label="Menu da trilha educativa"/);
+  for (const target of ['#bedrock-lesson', '#observability-lesson', '#layers', '#pipeline']) {
+    assert.match(html, new RegExp(`href="${target}"`));
+  }
+  for (const phrase of ['Card de investigação', 'Lambda', 'CloudWatch', 'Da tela ao estado final']) {
+    assert.match(html, new RegExp(phrase, 'i'));
+  }
+});
+
 test('produto não simula integrações que não existem', () => {
   assert.doesNotMatch(html, /\[cite:\s*\d+\]/);
   assert.doesNotMatch(html, /fetch\(|XMLHttpRequest|WebSocket|EventSource/);

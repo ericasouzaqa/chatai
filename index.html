@@ -60,7 +60,8 @@
             ideias usadas em sistemas reais, mas não executa nenhum desses sistemas.
           </p>
         </div>
-        <div class="path-grid">
+        <div class="lesson-label">Menu rápido de consulta</div>
+        <nav class="path-grid" aria-label="Menu da trilha educativa">
           <a href="#beginner-compass">00.1 · Comece por aqui</a>
           <a href="#qa-fundamentals">01 · Fundamentos de QA</a>
           <a href="#web-app-basics">02 · Aplicação web</a>
@@ -83,7 +84,11 @@
           <a href="#twilio-sandbox">16 · Twilio Sandbox</a>
           <a href="#po-tester-workshop">17 · PO e testador</a>
           <a href="#learning-references">18 · Referências</a>
-        </div>
+          <a href="#bedrock-lesson">AWS · Gateway, Lambda e Bedrock</a>
+          <a href="#observability-lesson">Investigação · CloudWatch e IDs</a>
+          <a href="#layers">Segurança · Guardrails e permissões</a>
+          <a href="#pipeline">Regressão · Golden Dataset e resultados</a>
+        </nav>
       </section>
 
 
@@ -1099,3 +1104,8 @@
       <script src="assets/js/app.js" defer></script>
   </body>
 </html>
+        <div class="concept-grid concept-grid-3">
+          <article class="concept-card"><div class="lesson-label">Card de investigação</div><h3>Lambda</h3><div class="qa-row"><b>O que é?</b><span>Uma função executada em resposta a um evento, como uma rota do API Gateway.</span></div><div class="qa-row"><b>Onde procurar?</b><span>Console AWS → Lambda → Functions → escolha a função e consulte configuração, versões e monitoramento.</span></div><div class="qa-row"><b>QA verifica</b><span>Logs associados, duração, erro, timeout, permissões e se uma nova tentativa poderia duplicar a operação.</span></div></article>
+          <article class="concept-card"><div class="lesson-label">Card de investigação</div><h3>CloudWatch</h3><div class="qa-row"><b>O que é?</b><span>Serviço de observabilidade para consultar logs, métricas e alarmes de recursos AWS.</span></div><div class="qa-row"><b>Como usar?</b><span>Filtre o log group da função, procure o request ID e compare horários entre início, retorno e erro.</span></div><div class="qa-row"><b>Resultado esperado</b><span>Encontrar uma evidência rastreável sem expor segredo ou dado pessoal desnecessário.</span></div></article>
+          <article class="concept-card"><div class="lesson-label">Card de QA</div><h3>Da tela ao estado final</h3><div class="qa-row"><b>Pergunta</b><span>A mensagem exibida confirma o retorno real da Tool?</span></div><div class="qa-row"><b>Sequência</b><span>Network → Gateway → Lambda → modelo/Tool → CloudWatch → sistema externo.</span></div><div class="qa-row"><b>Falha</b><span>Se a OS não mudou, registrar falso sucesso mesmo que a resposta pareça correta.</span></div></article>
+        </div>
